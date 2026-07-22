@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daylight Market | Everyday goods, thoughtfully chosen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1d2922;
+      --muted: #6a756d;
+      --paper: #f7f6f0;
+      --white: #fffefb;
+      --mint: #d9eee0;
+      --sage: #92b99b;
+      --green: #286345;
+      --line: #dde4dc;
+      --coral: #eb8067;
+      --shadow: 0 16px 36px rgba(36, 69, 48, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .announcement { background: var(--green); color: #f5fff6; font-size: 12px; letter-spacing: .08em; padding: 10px 20px; text-align: center; }
+    header { align-items: center; display: flex; justify-content: space-between; margin: 0 auto; max-width: 1240px; padding: 25px 28px; }
+    .brand { color: var(--ink); font-family: "Playfair Display", serif; font-size: 25px; text-decoration: none; }
+    .brand span { color: var(--coral); }
+    nav { display: flex; gap: 32px; }
+    nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+    nav a:hover { color: var(--green); }
+    .header-actions { align-items: center; display: flex; gap: 14px; }
+    .icon-btn { background: none; border: 0; color: var(--ink); font-size: 20px; padding: 7px; }
+    .cart-button { align-items: center; background: var(--ink); border: 0; border-radius: 99px; color: white; display: flex; gap: 9px; padding: 11px 15px; }
+    .cart-count { align-items: center; background: var(--coral); border-radius: 50%; display: inline-flex; font-size: 11px; height: 20px; justify-content: center; width: 20px; }
+    main { margin: 0 auto; max-width: 1240px; padding: 16px 28px 80px; }
+    .hero { align-items: center; background: var(--mint); border-radius: 24px; display: grid; grid-template-columns: 1.05fr .95fr; min-height: 400px; overflow: hidden; }
+    .hero-copy { padding: 52px; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2 { font-family: "Playfair Display", serif; font-weight: 700; }
+    h1 { font-size: clamp(42px, 5vw, 68px); line-height: .99; margin: 15px 0 20px; max-width: 530px; }
+    .hero-copy p { color: #53635a; line-height: 1.7; margin: 0 0 28px; max-width: 420px; }
+    .primary-btn { background: var(--green); border: 0; border-radius: 99px; color: white; font-size: 14px; font-weight: 700; padding: 15px 22px; }
+    .primary-btn:hover { background: #1d4d34; }
+    .hero-art { align-self: stretch; background: #c4e0ca; min-height: 360px; overflow: hidden; position: relative; }
+    .sun { background: #f4b776; border-radius: 50%; height: 210px; position: absolute; right: 15%; top: 48px; width: 210px; }
+    .arch { background: #f8ead7; border-radius: 130px 130px 0 0; bottom: 0; height: 310px; left: 25%; position: absolute; width: 230px; }
+    .bottle { background: #e98568; border-radius: 25px 25px 18px 18px; bottom: 42px; height: 175px; left: 40%; position: absolute; transform: rotate(-8deg); width: 85px; z-index: 2; }
+    .bottle::before { background: #e98568; border-radius: 7px 7px 0 0; content: ""; height: 38px; left: 27px; position: absolute; top: -27px; width: 31px; }
+    .bottle::after { background: #fff5df; border-radius: 50%; content: "D"; color: #c5684e; font-family: "Playfair Display", serif; font-size: 25px; height: 55px; left: 15px; padding-top: 10px; position: absolute; text-align: center; top: 58px; width: 55px; }
+    .section-heading { align-items: end; display: flex; justify-content: space-between; margin: 76px 0 24px; }
+    h2 { font-size: 36px; margin: 7px 0 0; }
+    .view-all { color: var(--green); font-size: 14px; font-weight: 700; text-decoration: none; }
+    .filters { display: flex; gap: 10px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 3px; }
+    .filter { background: transparent; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); padding: 10px 17px; white-space: nowrap; }
+    .filter.active, .filter:hover { background: var(--ink); border-color: var(--ink); color: white; }
+    .product-grid { display: grid; gap: 19px; grid-template-columns: repeat(4, 1fr); }
+    .product-card { background: var(--white); border: 1px solid rgba(221, 228, 220, .8); border-radius: 15px; overflow: hidden; transition: box-shadow .2s, transform .2s; }
+    .product-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .product-image { align-items: center; display: flex; height: 222px; justify-content: center; position: relative; }
+    .product-image::after { border-radius: 50%; content: ""; height: 144px; position: absolute; width: 144px; }
+    .image-one { background: #f6e5cd; } .image-one::after { background: #d3a06f; }
+    .image-two { background: #dce9ea; } .image-two::after { background: #7baeb0; }
+    .image-three { background: #eee4dc; } .image-three::after { background: #d18e67; }
+    .image-four { background: #e3ecd9; } .image-four::after { background: #91aa71; }
+    .product-art { border-radius: 8px; height: 128px; position: relative; width: 88px; z-index: 1; }
+    .product-art::before { background: inherit; border-radius: 7px 7px 2px 2px; content: ""; height: 22px; left: 25px; position: absolute; top: -17px; width: 38px; }
+    .art-one { background: #f6f0dc; border: 5px solid #c58c59; }
+    .art-two { background: #d6f0ee; border: 5px solid #579596; border-radius: 50% 50% 10px 10px; }
+    .art-three { background: #e8c2a1; border: 5px solid #bf7659; }
+    .art-four { background: #f3f1dc; border: 5px solid #77935d; }
+    .heart { background: rgba(255,255,255,.8); border: 0; border-radius: 50%; font-size: 18px; height: 34px; position: absolute; right: 13px; top: 13px; width: 34px; z-index: 3; }
+    .product-info { padding: 17px; }
+    .product-name { font-size: 15px; font-weight: 700; margin: 0 0 7px; }
+    .product-meta { color: var(--muted); font-size: 12px; margin: 0 0 16px; }
+    .product-bottom { align-items: center; display: flex; justify-content: space-between; }
+    .price { font-size: 15px; font-weight: 700; }
+    .add-btn { background: var(--mint); border: 0; border-radius: 50%; color: var(--green); font-size: 21px; height: 35px; line-height: 1; width: 35px; }
+    .add-btn:hover { background: var(--green); color: white; }
+    .benefits { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: grid; gap: 25px; grid-template-columns: repeat(3, 1fr); margin-top: 78px; padding: 30px 0; }
+    .benefit { align-items: center; display: flex; gap: 14px; }
+    .benefit-icon { align-items: center; background: var(--mint); border-radius: 50%; display: flex; font-size: 19px; height: 42px; justify-content: center; width: 42px; }
+    .benefit strong { display: block; font-size: 13px; margin-bottom: 4px; } .benefit span { color: var(--muted); font-size: 12px; }
+    .toast { background: var(--ink); border-radius: 10px; bottom: 22px; color: white; left: 50%; opacity: 0; padding: 13px 18px; pointer-events: none; position: fixed; transform: translate(-50%, 20px); transition: .25s; z-index: 10; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 820px) { nav { display: none; } .hero { grid-template-columns: 1fr; } .hero-copy { padding: 40px 30px; } .hero-art { min-height: 250px; } .product-grid { grid-template-columns: repeat(2, 1fr); } .benefits { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { header, main { padding-left: 18px; padding-right: 18px; } .header-actions .icon-btn { display: none; } .hero-copy { padding: 34px 24px; } h1 { font-size: 43px; } .product-image { height: 180px; } .product-image::after { height: 115px; width: 115px; } .product-art { height: 105px; width: 72px; } .section-heading { margin-top: 55px; } h2 { font-size: 30px; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">FREE SHIPPING ON ORDERS OVER $60 &nbsp; / &nbsp; EASY 30-DAY RETURNS</div>
+  <header>
+    <a class="brand" href="#top">daylight<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#shop">Shop</a><a href="#new">New arrivals</a><a href="#story">Our story</a></nav>
+    <div class="header-actions"><button class="icon-btn" aria-label="Search">⌕</button><button class="icon-btn" aria-label="Account">♙</button><button class="cart-button" aria-label="Shopping cart">Cart <span class="cart-count">0</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-label="Featured collection">
+      <div class="hero-copy"><div class="eyebrow">The everyday edit</div><h1>Little things, made better.</h1><p>Useful, beautiful pieces for slower mornings, brighter rooms, and all the moments in between.</p><a class="primary-btn" href="#shop">Explore the collection</a></div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="arch"></div><div class="bottle"></div></div>
+    </section>
+    <section id="shop">
+      <div class="section-heading"><div><div class="eyebrow">Curated for you</div><h2>Shop favorites</h2></div><a class="view-all" href="#shop">View all &rarr;</a></div>
+      <div class="filters" role="group" aria-label="Filter products"><button class="filter active" data-filter="all">All products</button><button class="filter" data-filter="home">Home</button><button class="filter" data-filter="wellness">Wellness</button><button class="filter" data-filter="accessories">Accessories</button></div>
+      <div class="product-grid">
+        <article class="product-card" data-category="wellness"><div class="product-image image-one"><button class="heart" aria-label="Add ceramic candle to favorites">♡</button><div class="product-art art-one"></div></div><div class="product-info"><p class="product-name">Sunday ceramic candle</p><p class="product-meta">Wellness / Sandalwood</p><div class="product-bottom"><span class="price">$28.00</span><button class="add-btn" data-product="Sunday ceramic candle" aria-label="Add Sunday ceramic candle to cart">+</button></div></div></article>
+        <article class="product-card" data-category="home"><div class="product-image image-two"><button class="heart" aria-label="Add glass vase to favorites">♡</button><div class="product-art art-two"></div></div><div class="product-info"><p class="product-name">Ripple glass vase</p><p class="product-meta">Home / Sea glass</p><div class="product-bottom"><span class="price">$34.00</span><button class="add-btn" data-product="Ripple glass vase" aria-label="Add Ripple glass vase to cart">+</button></div></div></article>
+        <article class="product-card" data-category="accessories"><div class="product-image image-three"><button class="heart" aria-label="Add everyday tote to favorites">♡</button><div class="product-art art-three"></div></div><div class="product-info"><p class="product-name">Everyday canvas tote</p><p class="product-meta">Accessories / Clay</p><div class="product-bottom"><span class="price">$24.00</span><button class="add-btn" data-product="Everyday canvas tote" aria-label="Add Everyday canvas tote to cart">+</button></div></div></article>
+        <article class="product-card" data-category="home"><div class="product-image image-four"><button class="heart" aria-label="Add linen throw to favorites">♡</button><div class="product-art art-four"></div></div><div class="product-info"><p class="product-name">Soft linen throw</p><p class="product-meta">Home / Sage</p><div class="product-bottom"><span class="price">$52.00</span><button class="add-btn" data-product="Soft linen throw" aria-label="Add Soft linen throw to cart">+</button></div></div></article>
+      </div>
+    </section>
+    <section class="benefits" id="story"><div class="benefit"><div class="benefit-icon">✦</div><div><strong>Thoughtfully made</strong><span>Small-batch goods with a big heart.</span></div></div><div class="benefit"><div class="benefit-icon">↗</div><div><strong>Ships with care</strong><span>Plastic-free packing, always.</span></div></div><div class="benefit"><div class="benefit-icon">♡</div><div><strong>Made to last</strong><span>Pieces you will reach for daily.</span></div></div></section>
+  </main>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script>
+    const count = document.querySelector('.cart-count');
+    const toast = document.querySelector('.toast');
+    let cartCount = 0;
+    document.querySelectorAll('.add-btn').forEach((button) => button.addEventListener('click', () => {
+      cartCount += 1;
+      count.textContent = cartCount;
+      toast.textContent = `${button.dataset.product} added to cart`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }));
+    document.querySelectorAll('.filter').forEach((filter) => filter.addEventListener('click', () => {
+      document.querySelectorAll('.filter').forEach((item) => item.classList.remove('active'));
+      filter.classList.add('active');
+      document.querySelectorAll('.product-card').forEach((card) => {
+        card.hidden = filter.dataset.filter !== 'all' && card.dataset.category !== filter.dataset.filter;
+      });
+    }));
+    document.querySelectorAll('.heart').forEach((button) => button.addEventListener('click', () => {
+      button.textContent = button.textContent === '♡' ? '♥' : '♡';
+      button.style.color = button.textContent === '♥' ? '#eb8067' : '';
+    }));
+  </script>
+</body>
+</html>
